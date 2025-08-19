@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Men haqimda</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background: #0f172a; /* Dark mode default */
+    color: #e2e8f0;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  body.light {
+    background: #f4f4f9;
+    color: #333;
+  }
+
+  header {
+    background: #0f172a;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    transition: background 0.4s;
+  }
+
+  body.light header {
+    background: #1f1f1f;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav ul li {
+    margin: 0 20px;
+  }
+
+  nav ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: bold;
+    padding-bottom: 5px;
+    transition: all 0.3s;
+  }
+
+  nav ul li a:hover,
+  nav ul li a.active {
+    border-bottom: 2px solid #60a5fa;
+    color: #60a5fa;
+  }
+
+  body.light nav ul li a {
+    color: #fff;
+  }
+
+  body.light nav ul li a:hover,
+  body.light nav ul li a.active {
+    color: #FFD700;
+    border-bottom: 2px solid #FFD700;
+  }
+
+  /* Theme tugma */
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 26px;
+    transition: transform 0.3s;
+    z-index: 1001;
+  }
+  .theme-toggle:hover {
+    transform: scale(1.2);
+  }
+
+  section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #1e293b;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    text-align: center;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  body.light section {
+    background: #fff;
+    color: #333;
+  }
+
+  section h1 {
+    margin-bottom: 20px;
+    font-size: 36px;
+    font-weight: bold;
+    background: linear-gradient(to right, #60a5fa, #9333ea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  section p {
+    line-height: 1.6;
+    font-size: 18px;
+  }
+
+  .contact {
+    margin-top: 30px;
+  }
+
+  .contact p {
+    font-style: italic;
+    color: #94a3b8;
+    margin-bottom: 15px;
+  }
+
+  body.light .contact p {
+    color: #666;
+  }
+
+  .contact ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .contact ul li {
+    margin: 10px 0;
+    font-size: 18px;
+  }
+
+  .contact a {
+    text-decoration: none;
+    color: #38bdf8;
+    transition: 0.3s;
+  }
+
+  .contact a:hover {
+    color: #9333ea;
+    text-decoration: underline;
+  }
+
+  body.light .contact a {
+    color: #1f1f1f;
+  }
+  body.light .contact a:hover {
+    color: #FFD700;
+  }
+
+  /* Avatar + ko'zlar */
+  .avatar {
+    position: relative;
+    margin: 20px auto;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: url('https://i.imgur.com/4AiXzf8.png') center/cover no-repeat;
+  }
+
+  .eye {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 40px;
+  }
+
+  .pupil {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: black;
+    border-radius: 50%;
+    top: 5px;
+    left: 5px;
+    transition: all 0.1s;
+  }
+
+  .eye.left { left: 35px; }
+  .eye.right { right: 35px; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <ul>
+        <li><a href="{% url 'hello'%}">Bosh sahifa</a></li>
+        <li><a href="{% url 'about'%}">Men haqimda</a></li>
+        <li><a href="{% url 'skills'%}">Ko'nikmalar</a></li>
+        <li><a href="{% url 'projects'%}" class="active">Loyihalar</a></li>
+        <li><a href="{% url 'contact'%}">Bog'lanish</a></li>
+    </ul>
+  </nav>
+</header>
+
+<button class="theme-toggle" id="themeToggle">🌙</button>
+
+<section>
+  <h1>Men haqimda</h1>
+  <div class="avatar">
+    <div class="eye left"><div class="pupil"></div></div>
+    <div class="eye right"><div class="pupil"></div></div>
+  </div>
+  <p>Men web dasturchiman, Python/Django, HTML, CSS va JavaScript texnologiyalarida ishlayman. Doimiy hamkorlik va qiziqarli loyihalar uchun ochiqman.</p>
+
+  <div class="contact">
+    <p>Ijtimoiy tarmoqlarimga ulaning yoki email yozing:</p>
+    <ul>
+      <li>📧 Email: <a href="mailto:xojanazarovasilbek1908@gmail.com">xojanazarovasilbek1908@gmail.com</a></li>
+      <li>🐙 GitHub: <a href="https://github.com/xojanazarovasilbek" target="_blank">github.com/xojanazarovasilbek</a></li>
+      <li>💼 LinkedIn: <a href="https://www.linkedin.com/in/asilbek-xo-janazarov-316747376/" target="_blank">linkedin.com/in/asilbek-xo-janazarov</a></li>
+      <li>🧩 Telegram: <a href="https://t.me/asilbekxojanazarovv" target="_blank">t.me/asilbekxojanazarovv</a></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Navbar aktiv link
+  const links = document.querySelectorAll("nav ul li a");
+  links.forEach(link => {
+    if (link.href === window.location.href) link.classList.add("active");
+  });
+
+  // Theme toggle
+  const toggle = document.getElementById("themeToggle");
+  const body = document.body;
+
+  if (localStorage.getItem("theme") === "light") {
+    body.classList.add("light");
+    toggle.textContent = "☀️";
+  }
+
+  toggle.addEventListener("click", () => {
+    body.classList.toggle("light");
+    if (body.classList.contains("light")) {
+      toggle.textContent = "☀️";
+      localStorage.setItem("theme", "light");
+    } else {
+      toggle.textContent = "🌙";
+      localStorage.setItem("theme", "dark");
+    }
+  });
+
+  // Ko'zlarni sichqoncha bilan harakatlantirish
+  const pupils = document.querySelectorAll(".pupil");
+  document.addEventListener("mousemove", e => {
+    pupils.forEach(pupil => {
+      const rect = pupil.parentElement.getBoundingClientRect();
+      const dx = e.clientX - (rect.left + rect.width/2);
+      const dy = e.clientY - (rect.top + rect.height/2);
+      const angle = Math.atan2(dy, dx);
+      const distance = Math.min(5, Math.hypot(dx, dy)/10);
+      pupil.style.transform = `translate(${distance*Math.cos(angle)}px, ${distance*Math.sin(angle)}px)`;
+    });
+  });
+</script>
+
+</body>
+</html>

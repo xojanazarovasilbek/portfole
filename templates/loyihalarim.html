@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Loyihalar</title>
+  <style>
+    /* Umumiy sozlamalar */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      background: #0f172a; /* default dark mode */
+      color: #e2e8f0;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    /* Light mode */
+    body.light {
+      background: #f9fafb;
+      color: #1e293b;
+    }
+
+    header {
+      background: #0f172a;
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s;
+    }
+
+    body.light header {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      padding-bottom: 5px;
+    }
+
+    nav ul li a:hover {
+      color: #60a5fa;
+    }
+
+    nav ul li a.active {
+      color: #fff;
+      border-bottom: 2px solid #60a5fa;
+    }
+
+    body.light nav ul li a {
+      color: #1e293b;
+    }
+    body.light nav ul li a.active {
+      color: #111;
+      border-bottom: 2px solid #2563eb;
+    }
+
+    /* Tugma (mode switcher) */
+    .mode-toggle {
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #facc15;
+      transition: transform 0.3s;
+    }
+    .mode-toggle:hover {
+      transform: scale(1.2);
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section h1 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 40px;
+      background: linear-gradient(to right, #60a5fa, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.4s, color 0.4s;
+    }
+
+    body.light .card {
+      background: #fff;
+      color: #1e293b;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    body.light .card:hover {
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      font-size: 22px;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+
+    body.light .card h3 {
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="{% url 'hello'%}">Bosh sahifa</a></li>
+        <li><a href="{% url 'about'%}">Men haqimda</a></li>
+        <li><a href="{% url 'skills'%}">Ko'nikmalar</a></li>
+        <li><a href="{% url 'projects'%}" class="active">Loyihalar</a></li>
+        <li><a href="{% url 'contact'%}">Bog'lanish</a></li>
+      </ul>
+    </nav>
+    <button class="mode-toggle" id="modeBtn">🌙</button>
+  </header>
+
+  <section>
+    <h1>🚀 Loyihalarim</h1>
+    <div class="card">
+      <h3>Portfolio Sayt</h3>
+      <p>HTML, CSS va Django yordamida yaratilgan zamonaviy portfolio sayt.</p>
+    </div>
+    <div class="card">
+      <h3>Blog Platforma</h3>
+      <p>Django Rest Framework asosida API bilan ishlovchi blog platforma.</p>
+    </div>
+  </section>
+
+  <script>
+    const modeBtn = document.getElementById("modeBtn");
+    const body = document.body;
+
+    // localStorage'dan rejimni tekshirish
+    if (localStorage.getItem("theme") === "light") {
+      body.classList.add("light");
+      modeBtn.textContent = "☀️";
+    }
+
+    modeBtn.addEventListener("click", () => {
+      body.classList.toggle("light");
+      if (body.classList.contains("light")) {
+        modeBtn.textContent = "☀️";
+        localStorage.setItem("theme", "light");
+      } else {
+        modeBtn.textContent = "🌙";
+        localStorage.setItem("theme", "dark");
+      }
+    });
+
+    // Aktiv linkni belgilash
+    const links = document.querySelectorAll("nav ul li a");
+    links.forEach(link => {
+      if (link.href === window.location.href) link.classList.add("active");
+    });
+  </script>
+</body>
+</html>
